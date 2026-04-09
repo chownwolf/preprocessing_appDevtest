@@ -1,0 +1,4 @@
+sourcetype,appEnvName
+myapp:log,production
+webserver:access,staging
+database:error,development

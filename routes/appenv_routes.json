@@ -1,0 +1,20 @@
+[
+  {
+    "id": "route_known_appenv",
+    "name": "Known App Environment",
+    "final": true,
+    "filter": "appEnvName != undefined",
+    "pipeline": "appenv_routing_pipeline",
+    "output": "splunk_known_apps",
+    "description": "Events with a resolved appEnvName go to the known-apps Splunk index"
+  },
+  {
+    "id": "route_unknown_appenv",
+    "name": "Unknown App Environment",
+    "final": true,
+    "filter": "true",
+    "pipeline": "passthru",
+    "output": "splunk_unknown_apps",
+    "description": "Catch-all: events with no appEnvName match go to the unknown Splunk index"
+  }
+]

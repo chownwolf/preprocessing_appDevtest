@@ -1,0 +1,30 @@
+{
+  "id": "appenv_routing_pipeline",
+  "conf": {
+    "asyncFuncTimeout": 1000,
+    "functions": [
+      {
+        "id": "lookup",
+        "filter": "true",
+        "disabled": false,
+        "description": "Enrich event with appEnvName from schema CSV based on sourcetype",
+        "conf": {
+          "matchMode": "exact",
+          "matchType": "specific",
+          "reloadPeriodSec": -1,
+          "addToEvent": true,
+          "file": "appenv_schema.csv",
+          "inFields": [
+            { "eventField": "sourcetype", "lookupField": "sourcetype" }
+          ],
+          "outFields": [
+            { "lookupField": "appEnvName", "eventField": "appEnvName" }
+          ],
+          "ignoreCase": false
+        }
+      }
+    ],
+    "description": "Lookup appEnvName from schema CSV based on sourcetype. If appEnvName is resolved the event is routed to the known-apps index; if not resolved it falls through to the unknown index.",
+    "tags": "appenv routing"
+  }
+}
